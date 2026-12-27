@@ -1,30 +1,26 @@
-# Deep Learning Book Implementation
-Implementation of algorithms and content in The Deep Learning Book by Bengio, Goodfellow and Courville
+# Working through *Deep Learning* in PyTorch
 
-Framework : PyTorch 
+My companion exercises for [*Deep Learning*](https://www.deeplearningbook.org/) by Ian Goodfellow, Yoshua Bengio and Aaron Courville start with [Chapter 2, Linear Algebra](https://www.deeplearningbook.org/contents/linear_algebra.html).
 
-## Part 1 : Applied Math and Machine Learning Basics 
-- Chapter 2: Linear Algebra 
-- Chapter 3: Probability and Information Theory
-- Chapter 4: Numerical Computation
-- Chapter 5: Machine Learning Basics 
+[Read the Chapter 2 script](chapter2/chapter2.py) to see tensor shapes, conversions between NumPy and PyTorch, a determinant and an optional CUDA example. The folders for Chapters 3–20 contain only package initializers. Their exercises are still to come.
 
-## Part 2 : Deep Networks : Modern Practices
-- Chapter 6: Deep Feedforward Networks
-- Chapter 7: Regularization in Deep Learning 
-- Chapter 8: Optimization for Training Deep Learning 
-- Chapter 9: Convolutional Networks
-- Chapter 10: Sequence Modelling : Recurrent Neural Network 
-- Chapter 11: Practical Methodology
-- Chapter 12: Applications 
+## Run the examples
 
-## Part 3 : Deep Learning Research 
-- Chapter 13 : Linear Factor Models 
-- Chapter 14 : Autoencoders 
-- Chapter 15 : Representation Learning 
-- Chapter 16 : Structured Probabilistic Models for Deep Learning 
-- Chapter 17 : Monte Carlo Methods 
-- Chapter 18 : Confronting the partition function 
-- Chapter 19 : Approximate Inference 
-- Chapter 20 : Deep Generative Models
+From the repository root, use a Python environment with NumPy and PyTorch.
 
+```sh
+python -m pip install numpy torch
+python chapter2/chapter2.py
+```
+
+The examples run on CPU. The last block runs only when PyTorch detects CUDA.
+
+## Predict the output
+
+| Operation | What to check |
+| --- | --- |
+| Reshape a tensor of shape `(3, 4, 5)` with `view(-1, 1, 1)` | The 60 elements now have shape `(60, 1, 1)`. |
+| Round-trip a NumPy array through `torch.from_numpy` and `.numpy()` | The shape stays `(3, 5)`. |
+| Take the determinant of `[[2, 3], [1, 2]]` | The result is $2 \times 2 - 3 \times 1 = 1$. |
+
+The script also applies `.T` to a three-dimensional tensor. For an explicit comparison, try `x.permute(2, 1, 0)` to reverse all three axes and `x.transpose(-2, -1)` to swap just the last two.
